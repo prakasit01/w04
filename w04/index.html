@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <title>Form Validation</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4">
+
+  <div class="bg-white shadow-lg rounded-xl p-6 w-full max-w-lg">
+    <h1 class="text-2xl font-bold text-center mb-6">
+      📝 ฟอร์มตรวจสอบข้อมูล
+    </h1>
+
+    <!-- ชื่อ -->
+    <div class="mb-3">
+      <label class="block mb-1">ชื่อ</label>
+      <input id="name" type="text" class="w-full border rounded p-2">
+    </div>
+
+    <!-- Email -->
+    <div class="mb-3">
+      <label class="block mb-1">Email</label>
+      <input id="email" type="text" class="w-full border rounded p-2">
+    </div>
+
+    <!-- Phone -->
+    <div class="mb-3">
+      <label class="block mb-1">เบอร์โทรศัพท์</label>
+      <input id="phone" type="text" class="w-full border rounded p-2"
+             placeholder="เช่น 0812345678">
+    </div>
+
+    <!-- Password -->
+    <div class="mb-3">
+      <label class="block mb-1">รหัสผ่าน</label>
+      <input id="password" type="password" class="w-full border rounded p-2">
+    </div>
+
+    <!-- Age -->
+    <div class="mb-4">
+      <label class="block mb-1">อายุ</label>
+      <input id="age" type="number" class="w-full border rounded p-2">
+    </div>
+
+    <button onclick="validateForm()"
+      class="w-full bg-blue-600 text-white py-2 rounded hover:bg-blue-700">
+      ตรวจสอบข้อมูล
+    </button>
+
+    <!-- Result -->
+    <div id="result" class="mt-4"></div>
+  </div>
+
+  <script>
+    function validateForm() {
+      const name = document.getElementById("name").value.trim()
+      const email = document.getElementById("email").value.trim()
+      const phone = document.getElementById("phone").value.trim()
+      const password = document.getElementById("password").value
+      const age = Number(document.getElementById("age").value)
+
+      // Regular Expression
+      const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+      const phoneRegex = /^0\d{9}$/
+
+      let errors = []
+
+      if (name === "") {
+        errors.push("❌ กรุณากรอกชื่อ")
+      }
+
+      if (!emailRegex.test(email)) {
+        errors.push("❌ รูปแบบ Email ไม่ถูกต้อง")
+      }
+
+      if (!phoneRegex.test(phone)) {
+        errors.push("❌ เบอร์โทรต้องเป็นตัวเลข 10 หลัก และขึ้นต้นด้วย 0")
+      }
+
+      if (password.length < 8) {
+        errors.push("❌ รหัสผ่านต้องมีอย่างน้อย 8 ตัวอักษร")
+      }
+
+      if (age < 18) {
+        errors.push("❌ อายุต้องมากกว่าหรือเท่ากับ 18 ปี")
+      }
+
+      const resultDiv = document.getElementById("result")
+
+      if (errors.length === 0) {
+        resultDiv.innerHTML = `
+          <p class="text-green-600 font-bold">
+            ✅ ข้อมูลถูกต้อง ผ่านการตรวจสอบ
+          </p>
+        `
+      } else {
+        resultDiv.innerHTML = `
+          <ul class="text-red-600 list-disc pl-5">
+            ${errors.map(e => `<li>${e}</li>`).join("")}
+          </ul>
+        `
+      }
+    }
+  </script>
+
+</body>
+</html>
